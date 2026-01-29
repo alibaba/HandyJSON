@@ -66,6 +66,7 @@ fileprivate func convertValue(rawValue: Any, property: PropertyInfo, mapper: Hel
 
 fileprivate func assignProperty(convertedValue: Any, instance: _ExtendCustomModelType, property: PropertyInfo) {
     if property.bridged {
+        debugPrint("ABCDDD aaa")
         (instance as! NSObject).setValue(convertedValue, forKey: property.key)
     } else {
         extensions(of: property.type).write(convertedValue, to: property.address)
